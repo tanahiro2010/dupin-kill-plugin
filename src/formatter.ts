@@ -51,6 +51,16 @@ export function formatProcessRow(
 	};
 }
 
+/** Search answers may use row fields, but not the catalogue-only words or file mapping. */
+export function formatProcessSearchRow(
+	process: ProcessInfo,
+	currentUid: number | null,
+): CatalogueItem {
+	const row = formatProcessRow(process, currentUid);
+	const { keywords: _keywords, file: _file, ...searchRow } = row;
+	return searchRow;
+}
+
 export function formatPortRow(
 	listener: PortListener,
 	process: ProcessInfo,

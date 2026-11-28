@@ -11,7 +11,7 @@ export async function getProcessList(): Promise<ProcessInfo[]> {
 }
 
 export async function getPortListeners(port: number): Promise<PortListener[]> {
-	const result = await exec.run('sockets', { port });
+	const result = await exec.run('sockets', { port: String(port) });
 	if (result.timedOut || (result.code !== 0 && result.code !== 1)) {
 		throw new Error(result.timedOut ? 'Port search timed out' : `lsof failed (${result.code ?? 'signal'})`);
 	}
@@ -25,7 +25,7 @@ export async function readCurrentUserId(): Promise<number | null> {
 }
 
 export async function identifyProcess(pid: number): Promise<IdentifiedProcess | null> {
-	const result = await exec.run('identify', { pid });
+	const result = await exec.run('identify', { pid: String(pid) });
 	if (result.timedOut || result.code !== 0) return null;
 
 	const match = /^\s*(\d+)\s+(\S+)\s+(.+?)\s*$/u.exec(result.stdout ?? '');
@@ -38,6 +38,6 @@ export async function identifyProcess(pid: number): Promise<IdentifiedProcess | 
 }
 
 export async function sendSignal(signal: 'terminate' | 'force-terminate', pid: number): Promise<boolean> {
-	const result = await exec.run(signal, { pid });
+	const result = await exec.run(signal, { pid: String(pid) });
 	return result.code === 0 && !result.timedOut;
 }

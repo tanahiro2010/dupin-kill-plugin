@@ -4,6 +4,27 @@ export function sortByCpu(processes: readonly ProcessInfo[]): ProcessInfo[] {
 	return [...processes].sort((a, b) => b.cpuPercent - a.cpuPercent || a.pid - b.pid);
 }
 
+export function topCpuProcesses(processes: readonly ProcessInfo[], limit: number): ProcessInfo[] {
+	return sortByCpu(processes).slice(0, Math.max(0, limit));
+}
+
+/** Matches process basenames without case sensitivity and ranks matches by CPU usage. */
+export function findProcessesByName(
+	processes: readonly ProcessInfo[],
+	query: string,
+	limit: number,
+	excludedPids: ReadonlySet<number> = new Set(),
+): ProcessInfo[] {
+	const needle = query.trim().toLowerCase();
+	if (!needle || limit <= 0) return [];
+
+	return topCpuProcesses(
+		processes.filter((process) =>
+			!excludedPids.has(process.pid) && process.name.toLowerCase().includes(needle)),
+		limit,
+	);
+}
+
 export function sortByMemory(processes: readonly ProcessInfo[]): ProcessInfo[] {
 	return [...processes].sort((a, b) => b.rssKiB - a.rssKiB || a.pid - b.pid);
 }

@@ -1,8 +1,11 @@
 {
 	"name": "kill",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"private": true,
 	"keywords": ["dupin-extension"],
+	"scripts": {
+		"test": "bun tests/catalogue.test.ts"
+	},
 	"dupin": {
 		"title": "Kill Process",
 		"keyword": "kill",
