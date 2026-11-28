@@ -7,7 +7,7 @@
 		"title": "Kill Process",
 		"keyword": "kill",
 		"icon": "sf:stop.fill",
-		"main": "main.ts",
+		"main": "src/main.ts",
 		"emptyQuery": true,
 		"capabilities": {
 			"exec": {

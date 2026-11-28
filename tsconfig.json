@@ -10,5 +10,5 @@
 		"erasableSyntaxOnly": true,
 		"skipLibCheck": true
 	},
-	"include": ["main.ts", "process.ts", "dupin.d.ts"]
+	"include": ["src/**/*.ts", "dupin.d.ts"]
 }

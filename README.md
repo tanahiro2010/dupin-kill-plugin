@@ -33,6 +33,16 @@ dupin の Settings → Extensions で Extension フォルダと **Kill Process**
 
 Extension は macOS 標準の `ps`、`lsof`、`id`、`kill` を、固定した引数でシェルを介さず実行します。dupin はこれらのプログラムを使う前に個別の許可を求めることがあります。ポート検索は `lsof` が見られる範囲のソケットに限られます。
 
+## ソース構成
+
+- `src/main.ts` — dupin の検索、一覧、Action を結び付ける entrypoint
+- `src/parser.ts` — キーワード後の入力を検索モードに変換
+- `src/process/provider.ts` — `ps`、`lsof`、`id`、`kill` の実行
+- `src/process/parser.ts` — `ps` と `lsof` の機械向け出力を解析
+- `src/process/resolver.ts` — 並べ替え、PID・ポートの照合、保護対象の判定
+- `src/process/controller.ts` — UID とプロセス同一性を確認して終了操作
+- `src/formatter.ts`、`src/types.ts` — 表示行の生成と共有データ型
+
 ## 開発と確認
 
 Extension API の型定義は同梱の `dupin.d.ts` を使います。dupin が利用できる環境で次を実行してください。
