@@ -23,9 +23,10 @@ const catalogue = topCpuProcesses(processes, 500);
 assert(catalogue.length === 500, 'the catalogue should stop at 500 rows');
 assert(catalogue[0].pid === 1000 && catalogue[499].pid === 1499, 'the catalogue should keep the CPU leaders');
 assert(new Set(catalogue.map((process) => process.pid)).size === 500, 'the catalogue should have unique PIDs');
-const answer = makeProcessCatalogue(processes, 501, 500, 1);
+const answer = makeProcessCatalogue(processes, 501, 500, 10);
 assert('items' in answer && answer.items.length === 500, 'the catalogue answer should contain 500 rows');
 assert('more' in answer && answer.more === false, 'the catalogue should never request a second page');
+assert('ttl' in answer && answer.ttl === 10, 'the catalogue should request a 10-second refresh interval');
 
 const matches = findProcessesByName(processes, 'SPECIAL', 2);
 assert(matches.length === 2, 'name search should respect its limit');
