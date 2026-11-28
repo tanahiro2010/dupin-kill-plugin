@@ -19,6 +19,9 @@ jobs:
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
 
+      - name: Test process list and name search
+        run: bun run test
+
       - name: Check release version
         env:
           RELEASE_TAG: ${{ github.ref_name }}

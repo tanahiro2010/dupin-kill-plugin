@@ -1,52 +1,40 @@
 import { exec, items as catalogue } from 'dupin';
-import type { Actions, CatalogueItem, ItemsContext, ItemsResult, SearchContext, Views } from 'dupin';
+import type { Actions, CatalogueItem, ItemsResult, SearchContext, Views } from 'dupin';
 import { parseCommand } from './parser.ts';
-import { formatMessage, formatPortRow, formatProcessRow } from './formatter.ts';
+import { formatMessage, formatPortRow, formatProcessSearchRow } from './formatter.ts';
 import { forceTerminateProcess, terminateProcess } from './process/controller.ts';
+import { makeProcessCatalogue } from './process/catalogue.ts';
 import { getPortListeners, getProcessList } from './process/provider.ts';
 import {
 	currentUserIdFromProcesses,
 	findProcessByPid,
+	findProcessesByName,
 	joinListenersToProcesses,
+	topCpuProcesses,
 	sortByCpu,
 	sortByMemory,
 } from './process/resolver.ts';
-import type { ProcessInfo, ProcessTarget } from './types.ts';
+import type { ProcessTarget } from './types.ts';
 
 const CATALOGUE_TTL_SECONDS = 1;
-const CATALOGUE_PAGE_SIZE = 400;
-let catalogueSnapshot: ProcessInfo[] | undefined;
+const CATALOGUE_LIMIT = 500;
 
 /** The default list is CPU-ranked and refreshed while the keyword remains open. */
-export async function items(context: ItemsContext): Promise<ItemsResult> {
-	// Keep every page in one catalogue refresh on the same process snapshot. Re-running `ps`
-	// for each page can move processes across the CPU-ranked page boundary and append duplicate IDs.
-	const processes = context.reason === 'more' && catalogueSnapshot
-		? catalogueSnapshot
-		: sortByCpu(await getProcessList());
-	catalogueSnapshot = processes;
-	const start = context.reason === 'more' ? Number(context.cursor ?? 0) : 0;
-	const end = Math.min(start + CATALOGUE_PAGE_SIZE, processes.length);
-	const currentUid = currentUserIdFromProcesses(processes);
-	const rows = processes
-		.slice(start, end)
-		.map((process) => formatProcessRow(process, currentUid));
-	const page = {
-		ttl: CATALOGUE_TTL_SECONDS,
-		cursor: String(end),
-		more: end < processes.length,
-	};
-
-	return context.reason === 'more'
-		? { type: 'update', append: rows, ...page }
-		: { items: rows, ...page };
+export async function items(): Promise<ItemsResult> {
+	const processes = await getProcessList();
+	return makeProcessCatalogue(
+		processes,
+		currentUserIdFromProcesses(processes),
+		CATALOGUE_LIMIT,
+		CATALOGUE_TTL_SECONDS,
+	);
 }
 
 async function searchByPid(pid: number, limit: number): Promise<CatalogueItem[]> {
 	const processes = await getProcessList();
 	const process = findProcessByPid(processes, pid);
 	if (!process) return [formatMessage('Process not found', `No process has PID ${pid}.`)];
-	return limit > 0 ? [formatProcessRow(process, currentUserIdFromProcesses(processes))] : [];
+	return limit > 0 ? [formatProcessSearchRow(process, currentUserIdFromProcesses(processes))] : [];
 }
 
 async function searchByPort(port: number, limit: number): Promise<CatalogueItem[]> {
@@ -62,13 +50,23 @@ async function searchByPort(port: number, limit: number): Promise<CatalogueItem[
 		.map(({ listener, process }) => formatPortRow(listener, process, currentUid));
 }
 
-/** dupin's catalogue handles ordinary process-name matching; this handles explicit modes. */
+async function searchByName(query: string, limit: number): Promise<CatalogueItem[]> {
+	if (limit <= 0) return [];
+	const processes = await getProcessList();
+	const currentUid = currentUserIdFromProcesses(processes);
+	const cataloguePids = new Set(topCpuProcesses(processes, CATALOGUE_LIMIT).map((process) => process.pid));
+	return findProcessesByName(processes, query, limit, cataloguePids)
+		.map((process) => formatProcessSearchRow(process, currentUid));
+}
+
+/** The catalogue lists the CPU leaders; this handles explicit modes and searches all process names. */
 export async function search(query: string, context: SearchContext): Promise<CatalogueItem[]> {
 	const command = parseCommand(query);
 	switch (command.type) {
 		case 'list':
-		case 'name':
 			return [];
+		case 'name':
+			return searchByName(command.query, context.limit);
 		case 'invalid':
 			return [formatMessage(command.title, command.message)];
 		case 'pid':
@@ -78,12 +76,12 @@ export async function search(query: string, context: SearchContext): Promise<Cat
 		case 'cpu': {
 			const processes = sortByCpu(await getProcessList());
 			const currentUid = currentUserIdFromProcesses(processes);
-			return processes.slice(0, context.limit).map((process) => formatProcessRow(process, currentUid));
+			return processes.slice(0, context.limit).map((process) => formatProcessSearchRow(process, currentUid));
 		}
 		case 'memory': {
 			const processes = sortByMemory(await getProcessList());
 			const currentUid = currentUserIdFromProcesses(processes);
-			return processes.slice(0, context.limit).map((process) => formatProcessRow(process, currentUid));
+			return processes.slice(0, context.limit).map((process) => formatProcessSearchRow(process, currentUid));
 		}
 	}
 }

@@ -1,6 +1,6 @@
 {
 	"fixture": 1,
-	"description": "Lists processes by CPU and searches by PID, name, resource mode, and listening port without running commands for name queries.",
+	"description": "Lists the 500 highest-CPU processes and searches all process names by case-insensitive substring, as well as PID, resource mode, and listening port.",
 	"environment": {
 		"now": "2026-11-28T00:00:00Z",
 		"seed": 1,
@@ -22,7 +22,8 @@
 					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
 				],
 				"status": 0,
-				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n",
+				"stderr": ""
 			},
 			{
 				"profile": "processes",
@@ -32,7 +33,8 @@
 					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
 				],
 				"status": 0,
-				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n",
+				"stderr": ""
 			},
 			{
 				"profile": "processes",
@@ -42,7 +44,8 @@
 					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
 				],
 				"status": 0,
-				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n",
+				"stderr": ""
 			},
 			{
 				"profile": "processes",
@@ -52,7 +55,8 @@
 					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
 				],
 				"status": 0,
-				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n",
+				"stderr": ""
 			},
 			{
 				"profile": "sockets",
@@ -67,7 +71,8 @@
 					"pcPun"
 				],
 				"status": 0,
-				"stdout": "p42\ncnode\nu501\nPTCP\nn127.0.0.1:3000\np42\ncnode\nu501\nf24\nPTCP\nn[::1]:3000\n"
+				"stdout": "p42\ncnode\nu501\nPTCP\nn127.0.0.1:3000\np42\ncnode\nu501\nf24\nPTCP\nn[::1]:3000\n",
+				"stderr": ""
 			},
 			{
 				"profile": "processes",
@@ -77,7 +82,8 @@
 					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
 				],
 				"status": 0,
-				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n",
+				"stderr": ""
 			}
 		]
 	},
@@ -87,12 +93,316 @@
 			"expect": {
 				"rows": [
 					{
+						"accessories": [
+							{
+								"text": "12.3%"
+							},
+							{
+								"text": "245.1 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "42",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/opt/homebrew/bin/node",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/opt/homebrew/bin/node",
+										"name": "node",
+										"pid": 42,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "42"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/opt/homebrew/bin/node"
+								}
+							]
+						},
+						"id": "42",
+						"keywords": [
+							"alex"
+						],
+						"subtitle": "PID 42 · alex",
 						"title": "node"
 					},
 					{
+						"accessories": [
+							{
+								"text": "3.1%"
+							},
+							{
+								"text": "175.8 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "77",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/opt/homebrew/bin/bun",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/opt/homebrew/bin/bun",
+										"name": "bun",
+										"pid": 77,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "77"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/opt/homebrew/bin/bun"
+								}
+							]
+						},
+						"id": "77",
+						"keywords": [
+							"alex"
+						],
+						"subtitle": "PID 77 · alex",
 						"title": "bun"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.3%"
+							},
+							{
+								"text": "78.1 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "500",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/Applications/Dupin.app/Contents/MacOS/dupin",
+								"title": "Copy Executable Path"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "500"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/Applications/Dupin.app/Contents/MacOS/dupin"
+								}
+							]
+						},
+						"id": "500",
+						"keywords": [
+							"alex"
+						],
+						"subtitle": "PID 500 · alex",
+						"title": "dupin"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.1%"
+							},
+							{
+								"text": "11.7 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "1",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/sbin/launchd",
+								"title": "Copy Executable Path"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "1"
+								},
+								{
+									"label": "User",
+									"text": "root"
+								},
+								{
+									"label": "Executable",
+									"text": "/sbin/launchd"
+								}
+							]
+						},
+						"id": "1",
+						"keywords": [
+							"root"
+						],
+						"subtitle": "PID 1 · root",
+						"title": "launchd"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.0%"
+							},
+							{
+								"text": "11.7 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "510",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/Applications/Dupin.app/Contents/MacOS/dupin",
+								"title": "Copy Executable Path"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "510"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/Applications/Dupin.app/Contents/MacOS/dupin"
+								}
+							]
+						},
+						"id": "510",
+						"keywords": [
+							"alex"
+						],
+						"subtitle": "PID 510 · alex",
+						"title": "dupin"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.0%"
+							},
+							{
+								"text": "1.2 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "9999",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/bin/ps",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/bin/ps",
+										"name": "ps",
+										"pid": 9999,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "9999"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/bin/ps"
+								}
+							]
+						},
+						"id": "9999",
+						"keywords": [
+							"alex"
+						],
+						"subtitle": "PID 9999 · alex",
+						"title": "ps"
 					}
-				]
+				],
+				"selected": 0
 			}
 		},
 		{
@@ -100,12 +410,298 @@
 			"expect": {
 				"rows": [
 					{
+						"accessories": [
+							{
+								"text": "12.3%"
+							},
+							{
+								"text": "245.1 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "42",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/opt/homebrew/bin/node",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/opt/homebrew/bin/node",
+										"name": "node",
+										"pid": 42,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "42"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/opt/homebrew/bin/node"
+								}
+							]
+						},
+						"id": "42",
+						"subtitle": "PID 42 · alex",
 						"title": "node"
 					},
 					{
+						"accessories": [
+							{
+								"text": "3.1%"
+							},
+							{
+								"text": "175.8 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "77",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/opt/homebrew/bin/bun",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/opt/homebrew/bin/bun",
+										"name": "bun",
+										"pid": 77,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "77"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/opt/homebrew/bin/bun"
+								}
+							]
+						},
+						"id": "77",
+						"subtitle": "PID 77 · alex",
 						"title": "bun"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.3%"
+							},
+							{
+								"text": "78.1 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "500",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/Applications/Dupin.app/Contents/MacOS/dupin",
+								"title": "Copy Executable Path"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "500"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/Applications/Dupin.app/Contents/MacOS/dupin"
+								}
+							]
+						},
+						"id": "500",
+						"subtitle": "PID 500 · alex",
+						"title": "dupin"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.1%"
+							},
+							{
+								"text": "11.7 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "1",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/sbin/launchd",
+								"title": "Copy Executable Path"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "1"
+								},
+								{
+									"label": "User",
+									"text": "root"
+								},
+								{
+									"label": "Executable",
+									"text": "/sbin/launchd"
+								}
+							]
+						},
+						"id": "1",
+						"subtitle": "PID 1 · root",
+						"title": "launchd"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.0%"
+							},
+							{
+								"text": "11.7 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "510",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/Applications/Dupin.app/Contents/MacOS/dupin",
+								"title": "Copy Executable Path"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "510"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/Applications/Dupin.app/Contents/MacOS/dupin"
+								}
+							]
+						},
+						"id": "510",
+						"subtitle": "PID 510 · alex",
+						"title": "dupin"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.0%"
+							},
+							{
+								"text": "1.2 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "9999",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/bin/ps",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/bin/ps",
+										"name": "ps",
+										"pid": 9999,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "9999"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/bin/ps"
+								}
+							]
+						},
+						"id": "9999",
+						"subtitle": "PID 9999 · alex",
+						"title": "ps"
 					}
-				]
+				],
+				"selected": 0
 			}
 		},
 		{
@@ -113,12 +709,298 @@
 			"expect": {
 				"rows": [
 					{
+						"accessories": [
+							{
+								"text": "12.3%"
+							},
+							{
+								"text": "245.1 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "42",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/opt/homebrew/bin/node",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/opt/homebrew/bin/node",
+										"name": "node",
+										"pid": 42,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "42"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/opt/homebrew/bin/node"
+								}
+							]
+						},
+						"id": "42",
+						"subtitle": "PID 42 · alex",
 						"title": "node"
 					},
 					{
+						"accessories": [
+							{
+								"text": "3.1%"
+							},
+							{
+								"text": "175.8 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "77",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/opt/homebrew/bin/bun",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/opt/homebrew/bin/bun",
+										"name": "bun",
+										"pid": 77,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "77"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/opt/homebrew/bin/bun"
+								}
+							]
+						},
+						"id": "77",
+						"subtitle": "PID 77 · alex",
 						"title": "bun"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.3%"
+							},
+							{
+								"text": "78.1 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "500",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/Applications/Dupin.app/Contents/MacOS/dupin",
+								"title": "Copy Executable Path"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "500"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/Applications/Dupin.app/Contents/MacOS/dupin"
+								}
+							]
+						},
+						"id": "500",
+						"subtitle": "PID 500 · alex",
+						"title": "dupin"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.1%"
+							},
+							{
+								"text": "11.7 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "1",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/sbin/launchd",
+								"title": "Copy Executable Path"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "1"
+								},
+								{
+									"label": "User",
+									"text": "root"
+								},
+								{
+									"label": "Executable",
+									"text": "/sbin/launchd"
+								}
+							]
+						},
+						"id": "1",
+						"subtitle": "PID 1 · root",
+						"title": "launchd"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.0%"
+							},
+							{
+								"text": "11.7 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "510",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/Applications/Dupin.app/Contents/MacOS/dupin",
+								"title": "Copy Executable Path"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "510"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/Applications/Dupin.app/Contents/MacOS/dupin"
+								}
+							]
+						},
+						"id": "510",
+						"subtitle": "PID 510 · alex",
+						"title": "dupin"
+					},
+					{
+						"accessories": [
+							{
+								"text": "0.0%"
+							},
+							{
+								"text": "1.2 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "9999",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/bin/ps",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/bin/ps",
+										"name": "ps",
+										"pid": 9999,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "9999"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/bin/ps"
+								}
+							]
+						},
+						"id": "9999",
+						"subtitle": "PID 9999 · alex",
+						"title": "ps"
 					}
-				]
+				],
+				"selected": 0
 			}
 		},
 		{
@@ -126,9 +1008,62 @@
 			"expect": {
 				"rows": [
 					{
+						"accessories": [
+							{
+								"text": "12.3%"
+							},
+							{
+								"text": "245.1 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "42",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/opt/homebrew/bin/node",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/opt/homebrew/bin/node",
+										"name": "node",
+										"pid": 42,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "42"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/opt/homebrew/bin/node"
+								}
+							]
+						},
+						"id": "42",
+						"subtitle": "PID 42 · alex",
 						"title": "node"
 					}
-				]
+				],
+				"selected": 0
 			}
 		},
 		{
@@ -136,9 +1071,51 @@
 			"expect": {
 				"rows": [
 					{
+						"accessories": [
+							{
+								"text": "12.3%"
+							},
+							{
+								"text": "245.1 MiB"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open in Browser",
+								"url": "http://localhost:3000"
+							},
+							{
+								"copy": "42",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "3000",
+								"title": "Copy Port"
+							},
+							{
+								"copy": "/opt/homebrew/bin/node",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/opt/homebrew/bin/node",
+										"name": "node",
+										"pid": 42,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"id": "port-42",
+						"subtitle": "PID 42 · 127.0.0.1, [::1]",
 						"title": "node — TCP :3000"
 					}
-				]
+				],
+				"selected": 0
 			}
 		},
 		{
@@ -146,9 +1123,65 @@
 			"expect": {
 				"rows": [
 					{
+						"accessories": [
+							{
+								"text": "12.3%"
+							},
+							{
+								"text": "245.1 MiB"
+							},
+							{
+								"freshness": 1795824000000
+							}
+						],
+						"actions": [
+							{
+								"copy": "42",
+								"title": "Copy PID"
+							},
+							{
+								"copy": "/opt/homebrew/bin/node",
+								"title": "Copy Executable Path"
+							},
+							{
+								"run": {
+									"action": "terminate",
+									"data": {
+										"executablePath": "/opt/homebrew/bin/node",
+										"name": "node",
+										"pid": 42,
+										"startedAt": 1795823940000,
+										"uid": 501
+									}
+								},
+								"title": "Terminate Process"
+							}
+						],
+						"detail": {
+							"metadata": [
+								{
+									"label": "PID",
+									"text": "42"
+								},
+								{
+									"label": "User",
+									"text": "alex"
+								},
+								{
+									"label": "Executable",
+									"text": "/opt/homebrew/bin/node"
+								}
+							]
+						},
+						"id": "42",
+						"keywords": [
+							"alex"
+						],
+						"subtitle": "PID 42 · alex",
 						"title": "node"
 					}
-				]
+				],
+				"selected": 0
 			}
 		},
 		{
@@ -156,9 +1189,13 @@
 			"expect": {
 				"rows": [
 					{
+						"actions": [],
+						"id": "message-invalid-port",
+						"subtitle": "Use a port number from 1 to 65535.",
 						"title": "Invalid port"
 					}
-				]
+				],
+				"selected": 0
 			}
 		}
 	]
