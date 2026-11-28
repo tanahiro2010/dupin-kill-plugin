@@ -1,0 +1,49 @@
+{
+	"name": "kill",
+	"version": "0.1.0",
+	"private": true,
+	"keywords": ["dupin-extension"],
+	"dupin": {
+		"title": "Kill Process",
+		"keyword": "kill",
+		"icon": "sf:stop.fill",
+		"main": "main.ts",
+		"emptyQuery": true,
+		"capabilities": {
+			"exec": {
+				"processes": {
+					"program": "/bin/ps",
+					"args": ["-axww", "-o", "pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="],
+					"output": true,
+					"outputBytes": 1048576,
+					"background": true
+				},
+				"sockets": {
+					"program": "/usr/sbin/lsof",
+					"args": ["-nP", "+c", "0", "-iTCP:{port}", "-sTCP:LISTEN", "-iUDP:{port}", "-F", "pcPun"],
+					"output": true,
+					"outputBytes": 1048576,
+					"background": true
+				},
+				"identify": {
+					"program": "/bin/ps",
+					"args": ["-o", "uid=,etime=,comm=", "-p", "{pid}"],
+					"output": true
+				},
+				"current-user": {
+					"program": "/usr/bin/id",
+					"args": ["-u"],
+					"output": true
+				},
+				"terminate": {
+					"program": "/bin/kill",
+					"args": ["-TERM", "{pid}"]
+				},
+				"force-terminate": {
+					"program": "/bin/kill",
+					"args": ["-KILL", "{pid}"]
+				}
+			}
+		}
+	}
+}

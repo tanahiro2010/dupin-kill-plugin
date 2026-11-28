@@ -1,0 +1,165 @@
+{
+	"fixture": 1,
+	"description": "Lists processes by CPU and searches by PID, name, resource mode, and listening port without running commands for name queries.",
+	"environment": {
+		"now": "2026-11-28T00:00:00Z",
+		"seed": 1,
+		"locale": "en-US",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"exec": [
+			{
+				"profile": "processes",
+				"args": [
+					"-axww",
+					"-o",
+					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
+				],
+				"status": 0,
+				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+			},
+			{
+				"profile": "processes",
+				"args": [
+					"-axww",
+					"-o",
+					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
+				],
+				"status": 0,
+				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+			},
+			{
+				"profile": "processes",
+				"args": [
+					"-axww",
+					"-o",
+					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
+				],
+				"status": 0,
+				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+			},
+			{
+				"profile": "processes",
+				"args": [
+					"-axww",
+					"-o",
+					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
+				],
+				"status": 0,
+				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+			},
+			{
+				"profile": "sockets",
+				"args": [
+					"-nP",
+					"+c",
+					"0",
+					"-iTCP:3000",
+					"-sTCP:LISTEN",
+					"-iUDP:3000",
+					"-F",
+					"pcPun"
+				],
+				"status": 0,
+				"stdout": "p42\ncnode\nu501\nPTCP\nn127.0.0.1:3000\np42\ncnode\nu501\nf24\nPTCP\nn[::1]:3000\n"
+			},
+			{
+				"profile": "processes",
+				"args": [
+					"-axww",
+					"-o",
+					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
+				],
+				"status": 0,
+				"stdout": "    1     0     0 root               0.1  12000 00:01:00 /sbin/launchd\n  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n   77   900   501 alex               3.1 180000 00:01:00 /opt/homebrew/bin/bun\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": "",
+			"expect": {
+				"rows": [
+					{
+						"title": "node"
+					},
+					{
+						"title": "bun"
+					}
+				]
+			}
+		},
+		{
+			"query": "cpu",
+			"expect": {
+				"rows": [
+					{
+						"title": "node"
+					},
+					{
+						"title": "bun"
+					}
+				]
+			}
+		},
+		{
+			"query": "memory",
+			"expect": {
+				"rows": [
+					{
+						"title": "node"
+					},
+					{
+						"title": "bun"
+					}
+				]
+			}
+		},
+		{
+			"query": "42",
+			"expect": {
+				"rows": [
+					{
+						"title": "node"
+					}
+				]
+			}
+		},
+		{
+			"query": "port 3000",
+			"expect": {
+				"rows": [
+					{
+						"title": "node — TCP :3000"
+					}
+				]
+			}
+		},
+		{
+			"query": "node",
+			"expect": {
+				"rows": [
+					{
+						"title": "node"
+					}
+				]
+			}
+		},
+		{
+			"query": "port 70000",
+			"expect": {
+				"rows": [
+					{
+						"title": "Invalid port"
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,131 @@
+{
+	"fixture": 1,
+	"description": "Requires confirmation, verifies the current user and process identity, then offers confirmed SIGKILL only if SIGTERM leaves the process running.",
+	"environment": {
+		"now": "2026-11-28T00:00:00Z",
+		"seed": 1,
+		"locale": "en-US",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"exec": [
+			{
+				"profile": "processes",
+				"args": [
+					"-axww",
+					"-o",
+					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
+				],
+				"status": 0,
+				"stdout": "  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+			},
+			{
+				"profile": "processes",
+				"args": [
+					"-axww",
+					"-o",
+					"pid=,ppid=,uid=,user=,%cpu=,rss=,etime=,comm="
+				],
+				"status": 0,
+				"stdout": "  500     1   501 alex               0.3  80000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n  510   500   501 alex               0.0  12000 00:01:00 /Applications/Dupin.app/Contents/MacOS/dupin\n   42   900   501 alex              12.3 251000 00:01:00 /opt/homebrew/bin/node\n 9999   510   501 alex               0.0   1200 00:01:00 /bin/ps\n"
+			},
+			{
+				"profile": "current-user",
+				"args": [
+					"-u"
+				],
+				"status": 0,
+				"stdout": "501\n"
+			},
+			{
+				"profile": "identify",
+				"args": [
+					"-o",
+					"uid=,etime=,comm=",
+					"-p",
+					"42"
+				],
+				"status": 0,
+				"stdout": "501 /opt/homebrew/bin/node\n"
+			},
+			{
+				"profile": "terminate",
+				"args": [
+					"-TERM",
+					"42"
+				],
+				"status": 0,
+				"stdout": "",
+				"stderr": ""
+			},
+			{
+				"profile": "identify",
+				"args": [
+					"-o",
+					"uid=,etime=,comm=",
+					"-p",
+					"42"
+				],
+				"status": 0,
+				"stdout": "501 /opt/homebrew/bin/node\n"
+			},
+			{
+				"profile": "current-user",
+				"args": [
+					"-u"
+				],
+				"status": 0,
+				"stdout": "501\n"
+			},
+			{
+				"profile": "identify",
+				"args": [
+					"-o",
+					"uid=,etime=,comm=",
+					"-p",
+					"42"
+				],
+				"status": 0,
+				"stdout": "501 /opt/homebrew/bin/node\n"
+			},
+			{
+				"profile": "force-terminate",
+				"args": [
+					"-KILL",
+					"42"
+				],
+				"status": 0,
+				"stdout": "",
+				"stderr": ""
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": "42"
+		},
+		{
+			"activate": "Terminate Process",
+			"expect": {
+				"invalidated": true,
+				"toasts": [
+					"SIGTERM was sent to node."
+				]
+			}
+		},
+		{
+			"activate": "Force Terminate Process",
+			"expect": {
+				"invalidated": true,
+				"toasts": [
+					"Force terminated node (42)."
+				]
+			}
+		}
+	]
+}
