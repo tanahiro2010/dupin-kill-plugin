@@ -16,10 +16,10 @@ import {
 } from './process/resolver.ts';
 import type { ProcessTarget } from './types.ts';
 
-const CATALOGUE_TTL_SECONDS = 1;
+const CATALOGUE_TTL_SECONDS = 10;
 const CATALOGUE_LIMIT = 500;
 
-/** The default list is CPU-ranked and refreshed while the keyword remains open. */
+/** The default list is CPU-ranked and refreshed every 10 seconds while the keyword remains open. */
 export async function items(): Promise<ItemsResult> {
 	const processes = await getProcessList();
 	return makeProcessCatalogue(
