@@ -4,9 +4,8 @@ import { parseCommand } from './parser.ts';
 import { formatMessage, formatPortRow, formatProcessSearchRow } from './formatter.ts';
 import { forceTerminateProcess, terminateProcess } from './process/controller.ts';
 import { makeProcessCatalogue } from './process/catalogue.ts';
-import { getPortListeners, getProcessList } from './process/provider.ts';
+import { getPortListeners, getProcessList, readCurrentUserId } from './process/provider.ts';
 import {
-	currentUserIdFromProcesses,
 	findProcessByPid,
 	findProcessesByName,
 	joinListenersToProcesses,
@@ -21,20 +20,20 @@ const CATALOGUE_LIMIT = 500;
 
 /** The default list is CPU-ranked and refreshed every 10 seconds while the keyword remains open. */
 export async function items(): Promise<ItemsResult> {
-	const processes = await getProcessList();
+	const [processes, currentUid] = await Promise.all([getProcessList(), readCurrentUserId()]);
 	return makeProcessCatalogue(
 		processes,
-		currentUserIdFromProcesses(processes),
+		currentUid,
 		CATALOGUE_LIMIT,
 		CATALOGUE_TTL_SECONDS,
 	);
 }
 
 async function searchByPid(pid: number, limit: number): Promise<CatalogueItem[]> {
-	const processes = await getProcessList();
+	const [processes, currentUid] = await Promise.all([getProcessList(), readCurrentUserId()]);
 	const process = findProcessByPid(processes, pid);
 	if (!process) return [formatMessage('Process not found', `No process has PID ${pid}.`)];
-	return limit > 0 ? [formatProcessSearchRow(process, currentUserIdFromProcesses(processes))] : [];
+	return limit > 0 ? [formatProcessSearchRow(process, currentUid)] : [];
 }
 
 async function searchByPort(port: number, limit: number): Promise<CatalogueItem[]> {
@@ -43,8 +42,7 @@ async function searchByPort(port: number, limit: number): Promise<CatalogueItem[
 		return [formatMessage('Port is not in use', `No TCP or UDP process was found on port ${port}.`)];
 	}
 
-	const processes = await getProcessList();
-	const currentUid = currentUserIdFromProcesses(processes);
+	const [processes, currentUid] = await Promise.all([getProcessList(), readCurrentUserId()]);
 	return joinListenersToProcesses(listeners, processes)
 		.slice(0, limit)
 		.map(({ listener, process }) => formatPortRow(listener, process, currentUid));
@@ -52,8 +50,7 @@ async function searchByPort(port: number, limit: number): Promise<CatalogueItem[
 
 async function searchByName(query: string, limit: number): Promise<CatalogueItem[]> {
 	if (limit <= 0) return [];
-	const processes = await getProcessList();
-	const currentUid = currentUserIdFromProcesses(processes);
+	const [processes, currentUid] = await Promise.all([getProcessList(), readCurrentUserId()]);
 	const cataloguePids = new Set(topCpuProcesses(processes, CATALOGUE_LIMIT).map((process) => process.pid));
 	return findProcessesByName(processes, query, limit, cataloguePids)
 		.map((process) => formatProcessSearchRow(process, currentUid));
@@ -74,14 +71,12 @@ export async function search(query: string, context: SearchContext): Promise<Cat
 		case 'port':
 			return searchByPort(command.port, context.limit);
 		case 'cpu': {
-			const processes = sortByCpu(await getProcessList());
-			const currentUid = currentUserIdFromProcesses(processes);
-			return processes.slice(0, context.limit).map((process) => formatProcessSearchRow(process, currentUid));
+			const [processes, currentUid] = await Promise.all([getProcessList(), readCurrentUserId()]);
+			return sortByCpu(processes).slice(0, context.limit).map((process) => formatProcessSearchRow(process, currentUid));
 		}
 		case 'memory': {
-			const processes = sortByMemory(await getProcessList());
-			const currentUid = currentUserIdFromProcesses(processes);
-			return processes.slice(0, context.limit).map((process) => formatProcessSearchRow(process, currentUid));
+			const [processes, currentUid] = await Promise.all([getProcessList(), readCurrentUserId()]);
+			return sortByMemory(processes).slice(0, context.limit).map((process) => formatProcessSearchRow(process, currentUid));
 		}
 	}
 }
