@@ -149,7 +149,7 @@
 										"uid": 501
 									}
 								},
-								"title": "Terminate Process"
+								"title": "Kill Process"
 							}
 						],
 						"detail": {
@@ -177,7 +177,7 @@
 			}
 		},
 		{
-			"activate": "Terminate Process",
+			"activate": "Kill Process",
 			"expect": {
 				"effect": {
 					"run": {
@@ -206,7 +206,7 @@
 										"uid": 501
 									}
 								},
-								"title": "Force Terminate Process"
+								"title": "Force Kill Process"
 							}
 						],
 						"detail": {
@@ -236,7 +236,7 @@
 			}
 		},
 		{
-			"activate": "Force Terminate Process",
+			"activate": "Force Kill Process",
 			"expect": {
 				"effect": {
 					"run": {
@@ -265,7 +265,7 @@
 										"uid": 501
 									}
 								},
-								"title": "Force Terminate Process"
+								"title": "Force Kill Process"
 							}
 						],
 						"detail": {

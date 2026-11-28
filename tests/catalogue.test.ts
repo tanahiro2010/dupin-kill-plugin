@@ -36,3 +36,4 @@ assert(findProcessesByName(processes, 'SPECIAL', 2, new Set([1550])).map((proces
 
 const searchRow = formatProcessSearchRow(processes[0], 501);
 assert(!('keywords' in searchRow) && !('file' in searchRow), 'search rows must omit catalogue-only fields');
+assert(searchRow.actions?.some((action) => action.title === 'Kill Process'), 'terminable process rows should expose a Kill Process action');
