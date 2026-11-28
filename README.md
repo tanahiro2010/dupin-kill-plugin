@@ -14,7 +14,7 @@ macOS の実行中プロセスと待受ポートを検索し、選んだプロ�
 
 ## インストール
 
-このリポジトリを取得し、フォルダを dupin に登録します。
+最新の [GitHub Release](https://github.com/tanahiro2010/dupin-killprocess-plugin/releases/latest) から `kill-process-extension-<version>.zip` をダウンロードして展開し、そのフォルダを dupin に登録します。ソースから取得する場合は次の手順でもインストールできます。
 
 ```sh
 git clone https://github.com/tanahiro2010/dupin-killprocess-plugin.git

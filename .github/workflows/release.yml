@@ -1,0 +1,59 @@
+name: Release extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Check release version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          manifest_version=$(node -p "require('./package.json').version")
+          tag_version=${RELEASE_TAG#v}
+          if [ "$manifest_version" != "$tag_version" ]; then
+            echo "Tag $RELEASE_TAG does not match package.json version $manifest_version"
+            exit 1
+          fi
+
+      - name: Check types
+        run: bunx --package typescript tsc --noEmit --project tsconfig.json
+
+      - name: Build and package extension
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          bun build src/main.ts --external dupin --outdir dist/build
+
+          package_dir="$RUNNER_TEMP/kill-process-extension"
+          mkdir -p "$package_dir/src"
+          cp package.json README.md dupin.d.ts "$package_dir/"
+          cp -R src/. "$package_dir/src/"
+
+          archive="dist/kill-process-extension-${RELEASE_TAG}.zip"
+          mkdir -p dist
+          (cd "$package_dir" && zip -qr "$GITHUB_WORKSPACE/$archive" .)
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$RELEASE_TAG" \
+            "dist/kill-process-extension-${RELEASE_TAG}.zip" \
+            --title "$RELEASE_TAG" \
+            --generate-notes
