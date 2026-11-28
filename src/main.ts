@@ -11,14 +11,20 @@ import {
 	sortByCpu,
 	sortByMemory,
 } from './process/resolver.ts';
-import type { ProcessTarget } from './types.ts';
+import type { ProcessInfo, ProcessTarget } from './types.ts';
 
 const CATALOGUE_TTL_SECONDS = 1;
 const CATALOGUE_PAGE_SIZE = 400;
+let catalogueSnapshot: ProcessInfo[] | undefined;
 
 /** The default list is CPU-ranked and refreshed while the keyword remains open. */
 export async function items(context: ItemsContext): Promise<ItemsResult> {
-	const processes = sortByCpu(await getProcessList());
+	// Keep every page in one catalogue refresh on the same process snapshot. Re-running `ps`
+	// for each page can move processes across the CPU-ranked page boundary and append duplicate IDs.
+	const processes = context.reason === 'more' && catalogueSnapshot
+		? catalogueSnapshot
+		: sortByCpu(await getProcessList());
+	catalogueSnapshot = processes;
 	const start = context.reason === 'more' ? Number(context.cursor ?? 0) : 0;
 	const end = Math.min(start + CATALOGUE_PAGE_SIZE, processes.length);
 	const currentUid = currentUserIdFromProcesses(processes);
