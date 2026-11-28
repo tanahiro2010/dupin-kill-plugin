@@ -109,10 +109,10 @@ export const views: Views = {
 			markdown: `PID ${target.pid} is still running after SIGTERM. Choose the separately confirmed action below to send SIGKILL.`,
 			actions: [
 				{
-					title: 'Force Terminate Process',
+					title: 'Force Kill Process',
 					run: 'forceTerminate',
 					data: target,
-					confirm: `Force terminate ${target.name} (${target.pid}) with SIGKILL?`,
+					confirm: `Send SIGKILL to ${target.name} (${target.pid})?`,
 				},
 			],
 		};

@@ -25,7 +25,7 @@ dupin の Settings → Extensions で Extension フォルダと **Kill Process**
 
 ## プロセス終了の安全策
 
-**Terminate Process** を選ぶと dupin の確認を経て SIGTERM を送ります。終了後も同じプロセスが動いている場合に限り、別画面に **Force Terminate Process** を表示します。SIGKILL はこの Action を選び、もう一度確認した場合だけ送信します。
+**Kill Process** を選ぶと dupin の確認を経て SIGTERM を送ります。終了後も同じプロセスが動いている場合に限り、別画面に **Force Kill Process** を表示します。SIGKILL はこの Action を選び、もう一度確認した場合だけ送信します。
 
 終了直前に UID、実行パス、起動時刻を再確認します。自分が所有するプロセスだけを対象とし、PID 1、`launchd`、dupin 自身は終了対象から外します。権限昇格や `sudo` は使いません。
 

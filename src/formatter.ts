@@ -15,10 +15,10 @@ function processActions(process: ProcessInfo, currentUid: number | null): Action
 	}
 	if (canTerminate(process, currentUid)) {
 		actions.push({
-			title: 'Terminate Process',
+			title: 'Kill Process',
 			run: 'terminate',
 			data: toProcessTarget(process),
-			confirm: `Terminate ${process.name} (${process.pid})?`,
+			confirm: `Send SIGTERM to ${process.name} (${process.pid})?`,
 		});
 	}
 	return actions;
@@ -79,10 +79,10 @@ export function formatPortRow(
 
 	if (canTerminate(process, currentUid)) {
 		actions.push({
-			title: 'Terminate Process',
+			title: 'Kill Process',
 			run: 'terminate',
 			data: toProcessTarget(process),
-			confirm: `Terminate ${process.name} (${process.pid}) using ${listener.protocol} port ${listener.port}?`,
+			confirm: `Send SIGTERM to ${process.name} (${process.pid}) using ${listener.protocol} port ${listener.port}?`,
 		});
 	}
 
